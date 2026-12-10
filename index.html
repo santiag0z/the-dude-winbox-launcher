@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The Dude Winbox Launcher — a secure batch script wrapper that launches MikroTik Winbox directly from The Dude Client."
+    />
+    <title>The Dude Winbox Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="tag">MikroTik &middot; The Dude &middot; Winbox</p>
+        <h1>The Dude Winbox Launcher</h1>
+        <p class="lead">
+          A secure batch script wrapper that launches MikroTik Winbox directly
+          from <strong>The Dude Client</strong>, keeping local paths and
+          default credentials isolated in a <code>.env</code> file.
+        </p>
+        <p class="actions">
+          <a
+            class="btn"
+            href="https://github.com/santiag0z/the-dude-winbox-launcher"
+            >View on GitHub</a
+          >
+          <a
+            class="btn sec"
+            href="https://github.com/santiag0z/the-dude-winbox-launcher/raw/main/launcher.bat"
+            download
+            >Download launcher.bat</a
+          >
+        </p>
+      </header>
+
+      <main>
+        <section>
+          <h2>Features</h2>
+          <ul>
+            <li>
+              <strong>Environment isolation:</strong> local paths and default
+              login parameters stay out of version control, in
+              <code>.env</code>.
+            </li>
+            <li>
+              <strong>Flexible execution:</strong> launch Winbox standalone,
+              or pass the target device address automatically from The Dude.
+            </li>
+            <li>
+              <strong>Path &amp; quote sanitization:</strong> handles spaces
+              in directory paths and prevents string duplication errors in
+              Windows Batch.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Prerequisites</h2>
+          <ul>
+            <li>Windows OS</li>
+            <li>MikroTik Winbox (32-bit or 64-bit)</li>
+            <li>The Dude Client (e.g. v6.42.1)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Installation &amp; setup</h2>
+          <ol>
+            <li>
+              Clone the repository into a persistent folder, e.g.
+              <code>C:\dude-winbox-launcher</code>:
+              <pre><code>git clone https://github.com/santiag0z/the-dude-winbox-launcher.git</code></pre>
+            </li>
+            <li>
+              Copy <code>.env.example</code> to <code>.env</code>:
+              <pre><code>copy .env.example .env</code></pre>
+            </li>
+            <li>
+              Edit <code>.env</code> with your values:
+              <pre><code>WINBOX_PATH=C:\WinBox_Windows\winbox.exe
+WINBOX_LOGIN=admin
+WINBOX_PASSWORD=YOUR_PASSWORD</code></pre>
+            </li>
+          </ol>
+          <p class="warning">
+            <strong>Security warning:</strong> never commit your
+            <code>.env</code> file to a public repository. It is already
+            listed in <code>.gitignore</code>.
+          </p>
+        </section>
+
+        <section>
+          <h2>The Dude Client configuration</h2>
+          <ol>
+            <li>Open <strong>The Dude Client</strong>.</li>
+            <li>In the left sidebar, click <strong>Tools</strong>.</li>
+            <li>
+              Click the red <strong>+ (Add)</strong> icon to create a new
+              tool.
+            </li>
+            <li>
+              In the tool configuration window, set:
+              <ul>
+                <li><strong>Type:</strong> <code>execute</code></li>
+                <li><strong>Name:</strong> <code>Winbox Launcher</code></li>
+                <li>
+                  <strong>Command:</strong>
+                  <code
+                    >"C:\The-Dude-Winbox-Launcher\launcher.bat"
+                    "[Device.FirstAddress]"</code
+                  >
+                  (adjust the path to match where the script is on your
+                  machine)
+                </li>
+                <li><strong>Device:</strong> <code>MikroTik</code> or <code>all</code></li>
+              </ul>
+            </li>
+            <li>Click <strong>Apply</strong>, then <strong>OK</strong>.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Usage</h2>
+          <ol>
+            <li>Right-click any device in your map or list inside The Dude.</li>
+            <li>Go to <strong>Tools &rarr; Winbox Launcher</strong>.</li>
+            <li>
+              Winbox launches automatically using the selected device&rsquo;s IP
+              address (<code>[Device.FirstAddress]</code>).
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Disclaimer</h2>
+          <p>
+            Passing credentials or target parameters directly via CLI arguments
+            to external executables can make parameters visible in the Windows
+            Task Manager process table. Use appropriate access controls on host
+            machines.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Project by
+          <a href="https://github.com/santiag0z">santiag0z</a> &middot;
+          <a
+            href="https://github.com/santiag0z/the-dude-winbox-launcher"
+            >Source code on GitHub</a
+          >
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
