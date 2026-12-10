@@ -1,16 +1,17 @@
-/* The Dude Winbox Launcher — landing page styles */
+/* The Dude Winbox Launcher — landing page styles
+   Layout pattern: light page, centered white card, dark terminal panel. */
 :root {
-  --navy: #13204a;
-  --navy2: #1c2b5e;
-  --ink: #1a2340;
-  --mut: #55617f;
-  --light: #f3f5fa;
+  --ink: #0f172a;
+  --mut: #5a6b8a;
+  --page: #f1f4f9;
+  --card-border: #e2e8f0;
+  --accent: #5b3df0;
+  --accent-dark: #4c2ee0;
   --line: #dce1ee;
-  --red: #d7263d;
-  --gold: #f2c14e;
-  --greenbg: #e8f5ee;
+  --light: #f8fafc;
   --amberbg: #fff4db;
   --amber: #8a6200;
+  --dark: #0a0e17;
 }
 
 * {
@@ -20,7 +21,7 @@
 html,
 body {
   margin: 0;
-  background: var(--light);
+  background: var(--page);
   color: var(--ink);
   font-family:
     system-ui,
@@ -31,73 +32,206 @@ body {
   line-height: 1.55;
 }
 
-.wrap {
-  max-width: 760px;
+.page {
+  max-width: 960px;
   margin: 0 auto;
-  min-height: 100vh;
-  background: #fff;
+  padding: 20px 16px 64px;
+}
+
+/* Top bar: brand left, GitHub pill right */
+.topbar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
 }
 
-header {
-  background: var(--navy);
-  color: #fff;
-  padding: 36px 28px 28px;
-  border-bottom: 3px solid var(--red);
-}
-
-.tag {
-  margin: 0 0 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-h1 {
-  margin: 0 0 10px;
-  font-size: 30px;
-  line-height: 1.2;
-}
-
-.lead {
-  margin: 0 0 20px;
-  font-size: 16px;
-  color: #d7deef;
-}
-
-.actions {
-  margin: 0;
+.brand {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
-.btn {
-  display: inline-block;
-  background: #15803d;
+.brand-icon {
+  flex: 0 0 auto;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #111827;
   color: #fff;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
   border-radius: 99px;
-  padding: 12px 20px;
+  padding: 8px 16px;
+  flex: 0 0 auto;
 }
 
-.btn.sec {
+.github-btn:hover {
+  background: #000;
+}
+
+/* Centered subtitle, like the reference layout */
+.subtitle {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+.subtitle code {
+  background: #e8edf5;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+/* White card */
+.card {
   background: #fff;
-  color: var(--navy);
-  border: 2px solid var(--navy);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  padding: 28px;
 }
 
-main {
-  padding: 24px 28px;
-  flex: 1;
+/* Dashed download box, mirroring the reference upload box */
+.download-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--light);
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.download-box:hover {
+  border-color: var(--accent);
+  background: #f5f3ff;
+}
+
+.download-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.download-sub {
+  font-size: 13px;
+  color: var(--mut);
+}
+
+/* Segmented tabs + icon button row */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+
+.tabs {
+  display: inline-flex;
+  background: #eef1f6;
+  border-radius: 99px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.tab {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 7px 18px;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(91, 61, 240, 0.35);
+}
+
+.tab:hover:not(.active) {
+  color: var(--ink);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eef1f6;
+  color: #94a3b8;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  background: #e6e2ff;
+}
+
+/* Dark terminal / output panel */
+.terminal {
+  background: var(--dark);
+  color: #c9d2e3;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 0 0 28px;
+  min-height: 170px;
+  overflow-x: auto;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.terminal code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
 }
 
 section {
   margin-bottom: 28px;
+}
+
+section:last-child {
+  margin-bottom: 0;
 }
 
 h2 {
@@ -125,12 +259,18 @@ code {
 }
 
 pre {
-  background: var(--navy);
+  background: var(--dark);
   color: #e8ecf7;
   border-radius: 12px;
   padding: 14px 16px;
   overflow-x: auto;
   font-size: 13.5px;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
 }
 
 pre code {
@@ -149,25 +289,31 @@ pre code {
 }
 
 footer {
+  margin-top: 28px;
   font-size: 13px;
   color: var(--mut);
   text-align: center;
-  padding: 14px 28px 22px;
-  border-top: 1px solid var(--line);
 }
 
 footer a {
-  color: var(--navy);
+  color: var(--ink);
 }
 
-@media (max-width: 560px) {
-  header,
-  main {
-    padding-left: 18px;
-    padding-right: 18px;
+@media (max-width: 640px) {
+  .brand h1 {
+    font-size: 17px;
+    white-space: normal;
   }
 
-  h1 {
-    font-size: 25px;
+  .subtitle {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .tab {
+    padding: 7px 13px;
   }
 }
